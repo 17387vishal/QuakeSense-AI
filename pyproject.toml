@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quakesense-ai"
+version = "0.1.0"
+description = "AI-Based Regional Seismic Activity and Risk Estimation System"
+authors = [{ name = "QuakeSense AI Team" }]
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["backend/tests", "tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ['py312']
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

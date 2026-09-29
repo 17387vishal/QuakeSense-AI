@@ -1,0 +1,1 @@
+"""QuakeSense AI Models Package"""
