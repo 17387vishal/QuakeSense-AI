@@ -65,15 +65,43 @@ python scripts/clean_data.py
 python scripts/train_models.py
 ```
 
-### 3. Start Backend API
+### 3. Start Backend & Serving Dashboard
 ```bash
+# Start FastAPI backend (serves both API and the built Frontend Dashboard)
 uvicorn backend.app.main:app --reload --port 8000
 ```
-Interactive Swagger documentation available at: `http://localhost:8000/docs`.
+- **Web UI & Analytics Dashboard:** [http://localhost:8000/dashboard](http://localhost:8000/dashboard)
+- **Interactive OpenAPI/Swagger:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **API Status & Health Check:** [http://localhost:8000/](http://localhost:8000/)
 
-### 4. Start React Frontend Dashboard
+### 4. Optional: Frontend Hot-Reload Development Server
 ```bash
 cd frontend
 npm run dev
 ```
-Accessible at: `http://localhost:5173`.
+Accessible at: [http://localhost:5173](http://localhost:5173) (automatically proxies `/api` requests to backend at `8000`).
+
+---
+
+## Interactive Dashboard & Analytics Suite
+
+The user view and analytics dashboard features 5 core operational views:
+1. **Interactive Global Seismic Map:**
+   - Real-time Leaflet map rendering magnitude-scaled colored epicenters ($M3.0$ to $M6.5+$).
+   - Event depth badges, precise UTC timestamps, focal depth, and geocoded locations.
+   - Interactive zoom-and-pan flyTo triggers.
+2. **Seismological Analytics View:**
+   - **Gutenberg-Richter Log-Linear Analysis:** Empirical $\log_{10} N = a - bM$ regression and Aki (1965) Maximum Likelihood Estimation of the $b$-value.
+   - **Depth Stratification:** Shallow ($<70\text{ km}$), Intermediate ($70\text{--}300\text{ km}$), and Deep ($>300\text{ km}$) seismicity fractions.
+   - **Temporal Activity Timeline:** Daily event frequency and peak energy discharge tracker.
+3. **AI Regional Risk Engine:**
+   - Calibrated 7-day conditional occurrence probabilities ($M \ge 4.5$) for monitored tectonic zones (California San Andreas Fault, Japan Honshu, Cascadia Subduction Zone).
+   - Top SHAP feature drivers explaining every risk assessment.
+4. **Model Benchmark & Explainability:**
+   - Comparative evaluation across algorithms (Poisson baseline, Logistic Regression, Random Forest, XGBoost) on Test ROC-AUC, Brier score, Precision, and Recall.
+   - Feature importance rankings across spatiotemporal feature sets.
+5. **Event Catalog & Ingestion Trigger:**
+   - Live queryable event catalog with magnitude thresholds, depth filtering, and search.
+   - One-click trigger button to ingest the latest live USGS ComCat events into the database.
+   - Persistent mandatory academic disclaimer across all views.
+

@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
     SECRET_KEY: str = "temporary-dev-secret-key-change-in-prod"
+    BASE_DIR: Path = BASE_DIR
 
     # Scientific safety statement mandated by Phase 00/01
     RESEARCH_DISCLAIMER: str = (

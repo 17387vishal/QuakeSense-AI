@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from backend.app.core.config import settings
 from backend.app.db.init_db import init_database
-from backend.app.api.endpoints import health, earthquakes, regions
+from backend.app.api.endpoints import health, earthquakes, regions, analytics, risk, location_intel
 
 logging.basicConfig(
     level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO),
@@ -54,11 +54,28 @@ async def add_disclaimer_header(request, call_next):
     return response
 
 
+from pathlib import Path
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+
 # Include Routers
 app.include_router(health.router)
 app.include_router(health.router, prefix="/api")
 app.include_router(earthquakes.router, prefix="/api")
 app.include_router(regions.router, prefix="/api")
+app.include_router(analytics.router, prefix="/api")
+app.include_router(risk.router, prefix="/api")
+app.include_router(location_intel.router, prefix="/api")
+
+# Static files and Web Dashboard mounting
+FRONTEND_DIST = settings.BASE_DIR / "frontend" / "dist"
+if FRONTEND_DIST.exists():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/dashboard")
+    @app.get("/dashboard/")
+    async def serve_dashboard():
+        return FileResponse(FRONTEND_DIST / "index.html")
 
 
 @app.get("/")
@@ -68,5 +85,7 @@ def root():
         "version": settings.APP_VERSION,
         "status": "online",
         "docs_url": "/docs",
+        "dashboard_url": "/dashboard" if FRONTEND_DIST.exists() else None,
         "disclaimer": settings.RESEARCH_DISCLAIMER,
     }
+
