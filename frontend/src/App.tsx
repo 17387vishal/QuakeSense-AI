@@ -12,6 +12,10 @@ import {
   ExternalLink,
   Clock,
   Cpu,
+  Waves,
+  Brain,
+  Activity,
+  Bell,
 } from "lucide-react";
 import { EarthquakeMap, type EarthquakeItem } from "./components/EarthquakeMap";
 import { AnalyticsView } from "./components/AnalyticsView";
@@ -20,6 +24,10 @@ import { ModelBenchmarkView } from "./components/ModelBenchmarkView";
 import { CatalogTableView } from "./components/CatalogTableView";
 import { LocationIntelView, type AnalyzedLocationData } from "./components/LocationIntelView";
 import { HowItWorksView } from "./components/HowItWorksView";
+import { SeismogramViewer } from "./components/SeismogramViewer";
+import { TsunamiRiskView } from "./components/TsunamiRiskView";
+import { GeophysicistAgentView } from "./components/GeophysicistAgentView";
+import { AlertEngineView } from "./components/AlertEngineView";
 
 const API_BASE = "/api";
 
@@ -58,7 +66,17 @@ class MapErrorBoundary extends React.Component<
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
-    "map" | "location" | "risk" | "analytics" | "models" | "catalog" | "architecture"
+    | "map"
+    | "location"
+    | "risk"
+    | "analytics"
+    | "models"
+    | "catalog"
+    | "seismogram"
+    | "tsunami"
+    | "agent"
+    | "alerts"
+    | "architecture"
   >("map");
 
   const [earthquakes, setEarthquakes] = useState<EarthquakeItem[]>([]);
@@ -394,6 +412,42 @@ export const App: React.FC = () => {
             onClick={() => setActiveTab("catalog")}
           >
             <Database size={16} /> Event Catalog ({earthquakes.length})
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "seismogram" ? "active" : ""}`}
+            onClick={() => setActiveTab("seismogram")}
+          >
+            <Activity size={16} /> Live Seismogram
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "tsunami" ? "active" : ""}`}
+            onClick={() => setActiveTab("tsunami")}
+          >
+            <Waves size={16} /> Tsunami Vector
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "agent" ? "active" : ""}`}
+            onClick={() => setActiveTab("agent")}
+            style={{
+              background: activeTab === "agent" ? "#7e22ce" : "#fdf4ff",
+              color: activeTab === "agent" ? "#ffffff" : "#7e22ce",
+              borderColor: "#f0abfc",
+              fontWeight: 700,
+            }}
+          >
+            <Brain size={16} /> ReAct Agent
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "alerts" ? "active" : ""}`}
+            onClick={() => setActiveTab("alerts")}
+            style={{
+              background: activeTab === "alerts" ? "#dc2626" : "#fef2f2",
+              color: activeTab === "alerts" ? "#ffffff" : "#dc2626",
+              borderColor: "#fca5a5",
+              fontWeight: 700,
+            }}
+          >
+            <Bell size={16} /> Alert Engine & Siren
           </button>
           <button
             className={`nav-tab ${activeTab === "architecture" ? "active" : ""}`}
@@ -907,6 +961,13 @@ export const App: React.FC = () => {
             isIngesting={isIngesting}
           />
         )}
+
+        {activeTab === "seismogram" && <SeismogramViewer />}
+
+        {activeTab === "tsunami" && <TsunamiRiskView />}
+
+        {activeTab === "agent" && <GeophysicistAgentView />}
+        {activeTab === "alerts" && <AlertEngineView />}
 
         {activeTab === "architecture" && <HowItWorksView />}
       </main>

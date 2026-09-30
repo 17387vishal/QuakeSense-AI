@@ -6,7 +6,18 @@ from fastapi.responses import JSONResponse
 
 from backend.app.core.config import settings
 from backend.app.db.init_db import init_database
-from backend.app.api.endpoints import health, earthquakes, regions, analytics, risk, location_intel
+from backend.app.api.endpoints import (
+    health,
+    earthquakes,
+    regions,
+    analytics,
+    risk,
+    location_intel,
+    seismogram,
+    tsunami,
+    geophysicist_agent,
+    alerts,
+)
 
 logging.basicConfig(
     level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO),
@@ -66,6 +77,10 @@ app.include_router(regions.router, prefix="/api")
 app.include_router(analytics.router, prefix="/api")
 app.include_router(risk.router, prefix="/api")
 app.include_router(location_intel.router, prefix="/api")
+app.include_router(seismogram.router, prefix="/api")
+app.include_router(tsunami.router, prefix="/api")
+app.include_router(geophysicist_agent.router, prefix="/api")
+app.include_router(alerts.router, prefix="/api")
 
 # Static files and Web Dashboard mounting
 FRONTEND_DIST = settings.BASE_DIR / "frontend" / "dist"
