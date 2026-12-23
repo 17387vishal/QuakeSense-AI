@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <!-- Seismograph wave -->
+  <polyline points="24,110 42,110 50,80 58,130 66,60 74,140 82,55 90,135 98,65 106,125 114,75 122,115 130,90 140,110 168,110" fill="none" stroke="url(#wave)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Globe circle -->
+  <circle cx="96" cy="62" r="28" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.4"/>
+  <ellipse cx="96" cy="62" rx="12" ry="28" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.3"/>
+  <line x1="68" y1="62" x2="124" y2="62" stroke="#38bdf8" stroke-width="1.5" opacity="0.3"/>
+  <!-- AI text -->
+  <text x="96" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#f0f9ff" letter-spacing="2">QS-AI</text>
+</svg>

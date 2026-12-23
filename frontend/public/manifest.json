@@ -1,0 +1,27 @@
+{
+  "name": "QuakeSense AI — Seismic Risk Analytics",
+  "short_name": "QuakeSense AI",
+  "description": "Real-time AI-powered regional seismic activity monitoring and probabilistic risk estimation dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "weather", "utilities"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

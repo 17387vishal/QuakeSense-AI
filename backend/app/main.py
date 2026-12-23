@@ -84,8 +84,44 @@ app.include_router(alerts.router, prefix="/api")
 
 # Static files and Web Dashboard mounting
 FRONTEND_DIST = settings.BASE_DIR / "frontend" / "dist"
-if FRONTEND_DIST.exists():
-    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+_spa_available = FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists()
+
+if _spa_available:
+    # Serve built JS/CSS bundles
+    if (FRONTEND_DIST / "assets").exists():
+        app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+    # Serve PWA icons directory
+    if (FRONTEND_DIST / "icons").exists():
+        app.mount("/icons", StaticFiles(directory=FRONTEND_DIST / "icons"), name="icons")
+
+    # PWA files that must be served from the root
+    @app.get("/manifest.json")
+    async def serve_manifest():
+        return FileResponse(FRONTEND_DIST / "manifest.json", media_type="application/manifest+json")
+
+    @app.get("/sw.js")
+    async def serve_sw():
+        return FileResponse(
+            FRONTEND_DIST / "sw.js",
+            media_type="application/javascript",
+            headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"},
+        )
+
+    @app.get("/registerSW.js")
+    async def serve_register_sw():
+        return FileResponse(FRONTEND_DIST / "registerSW.js", media_type="application/javascript")
+
+    @app.get("/workbox-{rest_of_path:path}")
+    async def serve_workbox(rest_of_path: str):
+        file_path = FRONTEND_DIST / f"workbox-{rest_of_path}"
+        if file_path.exists() and file_path.is_file():
+            return FileResponse(file_path, media_type="application/javascript")
+        return JSONResponse({"error": "not found"}, status_code=404)
+
+    @app.get("/favicon.svg")
+    async def serve_favicon():
+        return FileResponse(FRONTEND_DIST / "favicon.svg", media_type="image/svg+xml")
 
     @app.get("/dashboard")
     @app.get("/dashboard/")
@@ -95,12 +131,24 @@ if FRONTEND_DIST.exists():
 
 @app.get("/")
 def root():
+    if _spa_available:
+        return FileResponse(FRONTEND_DIST / "index.html")
     return {
         "app": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "status": "online",
         "docs_url": "/docs",
-        "dashboard_url": "/dashboard" if FRONTEND_DIST.exists() else None,
+        "disclaimer": settings.RESEARCH_DISCLAIMER,
+    }
+
+
+@app.get("/api/status")
+def api_status():
+    return {
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "online",
+        "docs_url": "/docs",
         "disclaimer": settings.RESEARCH_DISCLAIMER,
     }
 
